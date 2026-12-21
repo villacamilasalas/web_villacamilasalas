@@ -235,19 +235,6 @@ export function ApartmentDetailDialog({
 }: ApartmentDetailDialogProps) {
   const [view, setView] = useState<"gallery" | "fullscreen">("gallery")
   const [selectedIndex, setSelectedIndex] = useState(0)
-  const [mounted, setMounted] = useState(false)
-
-  useEffect(() => {
-    setMounted(true)
-    return () => setMounted(false)
-  }, [])
-
-  useEffect(() => {
-    if (apartment) {
-      setView("gallery")
-      setSelectedIndex(0)
-    }
-  }, [apartment?.id])
 
   useEffect(() => {
     if (view !== "fullscreen") return
@@ -318,7 +305,7 @@ export function ApartmentDetailDialog({
       </Dialog>
 
       {/* PORTAL NATIVO PARA FULLSCREEN */}
-      {isFullscreen && mounted && createPortal(
+      {isFullscreen && createPortal(
         <div 
           className="fixed inset-0 z-[9999] h-[100dvh] w-screen bg-black overflow-hidden select-none"
           style={{ position: "fixed", top: 0, left: 0, right: 0, bottom: 0 }}

@@ -3,6 +3,13 @@
 import { useEffect } from 'react'
 import Script from 'next/script'
 
+declare global {
+  interface Window {
+    gtag?: (...args: unknown[]) => void
+    dataLayer?: unknown[]
+  }
+}
+
 const gaId = process.env.NEXT_PUBLIC_GA_ID
 const gtmId = process.env.NEXT_PUBLIC_GTM_ID
 

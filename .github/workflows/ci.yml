@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: Calidad (lint + tipos + build)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout del Repositorio
+        uses: actions/checkout@v7
+
+      - name: Instalar pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+
+      - name: Diagnosticar Versiones
+        run: |
+          node --version
+          pnpm --version
+
+      - name: Instalar Dependencias (Frozen Lockfile)
+        run: pnpm install --frozen-lockfile
+
+      - name: Análisis Estático de Código (Linter)
+        run: pnpm lint
+
+      - name: TypeScript Type Check
+        run: pnpm typecheck
+
+      - name: Compilación Next.js (Static Site Generation)
+        run: pnpm build

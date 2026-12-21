@@ -13,7 +13,7 @@ let totalOriginalBytes = 0
 let totalAvifBytes = 0
 let totalWebpBytes = 0
 let processedCount = 0
-let fileList = []
+const fileList = []
 
 function walkDir(dir) {
   const entries = fs.readdirSync(dir, { withFileTypes: true })
