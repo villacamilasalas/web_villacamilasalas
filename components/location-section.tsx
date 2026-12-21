@@ -1,7 +1,7 @@
-"use client"
+"use client";
 
-import { Car, ArrowUpRight } from "lucide-react"
-import { distances } from "@/data/data"
+import { Car, ArrowUpRight } from "lucide-react";
+import { distances } from "@/data/data";
 
 export default function LocationSection() {
   return (
@@ -31,7 +31,7 @@ export default function LocationSection() {
         {/* Mapa — anchor visual equilibrado */}
         <div className="mt-12 overflow-hidden rounded-2xl shadow-soft ring-1 ring-border/20">
           <iframe
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d11593.968139033115!2d-6.2717442068073375!3d43.408545526274054!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd36b0c02b39ba35%3A0xdf8f43e90539c195!2sSalas%2C%2033860%20Salas%2C%20Asturias!5e0!3m2!1ses!2ses!4v1779984320007!5m2!1ses!2ses"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2898.7329766615244!2d-6.2091160241432934!3d43.403510271115344!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd36bbcc8fd6e999%3A0x983baa8a7fcf12ae!2sVilla%20Camila%20Salas%20Apartamentos!5e0!3m2!1ses!2ses!4v1797875405405!5m2!1ses!2ses"
             width="100%"
             height="250"
             className="block w-full sm:h-[300px]"
@@ -77,5 +77,5 @@ export default function LocationSection() {
         </div>
       </div>
     </section>
-  )
+  );
 }
