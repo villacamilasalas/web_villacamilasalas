@@ -10,6 +10,11 @@ updates:
       timezone: "Europe/Madrid"
     open-pull-requests-limit: 10
     rebase-strategy: "auto"
+    # TypeScript 7 aún no está soportado por typescript-eslint 8.x.
+    ignore:
+      - dependency-name: "typescript"
+        update-types:
+          - "version-update:semver-major"
     cooldown:
       default-days: 1
     groups:
