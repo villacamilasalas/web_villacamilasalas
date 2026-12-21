@@ -1,0 +1,77 @@
+name: Security Audit
+
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  audit:
+    name: Auditoría de dependencias
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout del Repositorio
+        uses: actions/checkout@v7
+
+      - name: Instalar pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+
+      - name: Instalar Dependencias (Frozen Lockfile)
+        run: pnpm install --frozen-lockfile
+
+      - name: Ejecutar Auditoría de Seguridad
+        id: audit
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          pnpm audit --audit-level=high 2>&1 | tee audit-report.txt
+
+      - name: Crear o Actualizar Issue con Hallazgos
+        if: steps.audit.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh label create security-audit \
+            --color B60205 \
+            --description "Hallazgos de la auditoría semanal de dependencias" \
+            2>/dev/null || true
+          {
+            echo "## Auditoría de dependencias fallida"
+            echo ""
+            echo "- Fecha: $(date -u +'%Y-%m-%d %H:%M UTC')"
+            echo "- Commit: \`${GITHUB_SHA}\`"
+            echo ""
+            echo '```'
+            cat audit-report.txt
+            echo '```'
+          } > issue-body.md
+          EXISTING=$(gh issue list --label security-audit --state open --json number --jq '.[0].number // empty')
+          if [ -n "$EXISTING" ]; then
+            gh issue comment "$EXISTING" --body-file issue-body.md
+          else
+            gh issue create \
+              --title "Security audit: vulnerabilidades altas/críticas en dependencias" \
+              --label security-audit \
+              --body-file issue-body.md
+          fi
+
+      - name: Cerrar Issue si la Auditoría Vuelve a Pasar
+        if: steps.audit.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for NUMBER in $(gh issue list --label security-audit --state open --json number --jq '.[].number'); do
+            gh issue close "$NUMBER" --comment "Auditoría semanal en verde de nuevo (${GITHUB_SHA})."
+          done

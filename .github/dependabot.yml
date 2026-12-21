@@ -9,12 +9,23 @@ updates:
       time: "09:00"
       timezone: "Europe/Madrid"
     open-pull-requests-limit: 10
+    rebase-strategy: "auto"
     cooldown:
       default-days: 1
     groups:
-      dependencies-group:
+      # Minor y patch agrupados: se auto-mergean si la CI pasa
+      minor-and-patch:
         patterns:
           - "*"
+        update-types:
+          - "minor"
+          - "patch"
+      # Majors separados: requieren revisión manual
+      major-updates:
+        patterns:
+          - "*"
+        update-types:
+          - "major"
 
   # Dependencias de flujos de trabajo (GitHub Actions)
   - package-ecosystem: "github-actions"
@@ -25,3 +36,4 @@ updates:
       time: "09:00"
       timezone: "Europe/Madrid"
     open-pull-requests-limit: 5
+    rebase-strategy: "auto"

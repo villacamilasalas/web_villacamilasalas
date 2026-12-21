@@ -49,6 +49,7 @@ export default function ApartamentosSection() {
       </div>
 
       <ApartmentDetailDialog
+        key={selectedApartment?.id ?? "none"}
         apartment={selectedApartment}
         open={isDialogOpen}
         onOpenChange={setIsDialogOpen}

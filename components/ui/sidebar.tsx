@@ -2,7 +2,8 @@
 
 import * as React from 'react'
 import { Slot } from '@radix-ui/react-slot'
-import { cva, VariantProps } from 'class-variance-authority'
+import type { VariantProps } from 'class-variance-authority';
+import { cva } from 'class-variance-authority'
 import { PanelLeftIcon } from 'lucide-react'
 
 import { useIsMobile } from '@/hooks/use-mobile'
@@ -606,10 +607,15 @@ function SidebarMenuSkeleton({
 }: React.ComponentProps<'div'> & {
   showIcon?: boolean
 }) {
-  // Random width between 50 to 90%.
+  // Ancho determinista entre 50% y 90% derivado del id (evita valores impuros en render).
+  const skeletonId = React.useId()
   const width = React.useMemo(() => {
-    return `${Math.floor(Math.random() * 40) + 50}%`
-  }, [])
+    const hash = Array.from(skeletonId).reduce(
+      (total, char) => (total * 31 + char.charCodeAt(0)) % 41,
+      0,
+    )
+    return `${hash + 50}%`
+  }, [skeletonId])
 
   return (
     <div

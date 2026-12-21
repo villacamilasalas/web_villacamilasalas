@@ -1,6 +1,23 @@
-import { Umbrella, TreePine, Home, Eye } from "lucide-react"
+import type { LucideIcon } from "lucide-react";
+import { Umbrella, TreePine, Home, Eye } from "lucide-react";
 
-export const categories = [
+export interface CategoryItem {
+  name: string;
+  description: string;
+  image: string;
+  maps: string;
+  wiki?: string;
+}
+
+export interface Category {
+  id: string;
+  label: string;
+  icon: LucideIcon;
+  title: string;
+  items: CategoryItem[];
+}
+
+export const categories: Category[] = [
   {
     id: "playas",
     label: "Playas Salvajes",
